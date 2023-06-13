@@ -1,14 +1,14 @@
 ## Sdk API
 
-#### Multithreading/Async: Delay and Cancel
+#### Multithreading/Async: Delayed callbacks
 > Execute code async after X milliseconds. Note that delay calls won't block the script and handlers
 ```lua
---@milliseconds(number): the number of milliseconds corresponding to the time before the callback is executed
 --@callback(function): function to execute after @milliseconds milliseconds
+--@milliseconds(number)(optional default: 0): the number of milliseconds corresponding to the time before the callback is executed
 --@uniqueId(string)(optional default: nil): define an unique id for the callback. If defined, it ensures your callback won't be called twice
 --@replace(boolean)(optional default false): if @uniqueId is defined, set @replace to true if you want to replace the existing delayed callback with the given id
 --@return: callback id
-function sdk:delay(milliseconds, callback, uniqueId?, replace?)
+function sdk:async(callback, milliseconds?, uniqueId?, replace?)
 
 --Example
 local action = function()
@@ -16,15 +16,22 @@ local action = function()
     sdk:println("Moved to cell 300 after 1 second")
 end
 
-local delayedTask = sdk:delay(1000, action)
+local delayedTask = sdk:async(action, 1000)
 --cancel the task, the player won't move in 1000 ms
 sdk:cancel(delayedTask)
 
-sdk:delay(1000, action, "moveTo300")
+sdk:async(action, 1000, "moveTo300")
 --replace existing delayed callback, the action will be called only one time
-sdk:delay(1000, action, "moveTo300", true)
+sdk:async(action, 1000, "moveTo300", true)
 --here the call will be ignored because the @replace argument is set to false and "moveTo300" is already pending
-sdk:delay(1000, action, "moveTo300", false)
+sdk:async(action, 1000, "moveTo300", false)
+
+--non-blocking call
+sdk:async(
+    function()
+        sdk:println("called in next frame, not blocking the current frame")
+    end
+)
 ```
 
 #### Println/Error
