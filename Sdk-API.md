@@ -34,6 +34,33 @@ sdk:async(
 )
 ```
 
+#### HTTP Get/Post
+> POST request to a given URL. Body is directly converted to json
+```lua
+--@url(string): url to request
+--@body(map): map of key,values to encode to json
+--@headers(map): map of key,values corresponds to the additionnal HTTP headers
+--@parseJsonResponse(boolean)(optional: default true): indicate to parse the response as json
+function sdk:postRequest(url, body, headers, parseJsonResponse)
+function sdk:getRequest(url, headers, parseJsonResponse)
+
+--Example
+local body = {
+  data = true
+  test = "ok"
+}
+
+local additionnalheaders = {
+   ["secret-api-key"] = "test"
+}
+
+local response = sdk:postRequest("http://api.com", body, additionalheaders)
+if response ~= nil then
+  sdk:println(response.anything)
+end
+```
+
+
 #### Println/Error
 > Print a message on the ankabot bot console
 ```lua
