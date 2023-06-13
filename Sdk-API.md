@@ -1,6 +1,6 @@
 ## Sdk API
 
-#### Multithreading/Async: Delayed callbacks
+#### Async/Multithreading
 > Execute code async after X milliseconds. Note that delay calls won't block the script and handlers
 ```lua
 --@callback(function): function to execute after @milliseconds milliseconds
@@ -43,7 +43,7 @@ function sdk:println(msg)
 function sdk:error(msg)
 ```
 
-#### (Un)RegisterMonstersToAttack
+#### RegisterMonstersToAttack
 > Define monsters to attack automatically when found on any map
 
 ```lua
@@ -59,7 +59,7 @@ sdk:registerMonstersToAttack(monsters)
 sdk:unregisterMonstersToAttack({"Forgeron Sombre"})
 ```
 
-#### (Un)registerAllMonstersToAttack
+#### RegisterAllMonstersToAttack
 > Define all monsters to attack automatically on any map. Useful in dungeon
 
 ```lua
