@@ -39,7 +39,7 @@ sdk:async(
 ```lua
 --@url(string): url to request
 --@body(map): map of key,values to encode to json
---@headers(map): map of key,values corresponds to the additionnal HTTP headers
+--@headers(map)(optional default: nil): map of key,values corresponds to the additionnal HTTP headers
 --@parseJsonResponse(boolean)(optional: default true): indicate to parse the response as json
 function sdk:postRequest(url, body, headers, parseJsonResponse)
 function sdk:getRequest(url, headers, parseJsonResponse)
