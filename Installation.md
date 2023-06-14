@@ -1,8 +1,8 @@
 ## Installation Guide
 
-1. Download the launcher from discord (you must be member for accessing the private channel)
-2. Open the launcher.lua with Notepad++
-3. Configure your SDK
+- Download the launcher from discord (you must be member for accessing the private channel)
+- Open the launcher.lua with Notepad++
+- Configure your SDK
 
 ```lua
 --[[header]]--
@@ -37,7 +37,7 @@ function SDK_Main(sdk)
     sdk:start(SDK_Config)
 end
 ```
-4. Run the controller script by clicking the green arrow
-5. Run the scripts on each loaded bots (the controller can't start the scripts automatically because it's bugued on Ankabot-Retro)
+- Run the controller script by clicking the green arrow
+- Run the scripts on each loaded bots (the controller can't start the scripts automatically because it's bugued on Ankabot-Retro)
 
 Enjoy!
