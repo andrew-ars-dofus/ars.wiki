@@ -1,7 +1,7 @@
 ## Sdk API
 
 #### Async/Multithreading
-> Execute code async after X milliseconds. Note that delay calls won't block the script and handlers
+> Execute code async after X milliseconds. Note that async calls won't block the current frame of execution
 ```lua
 --@callback(function): function to execute after @milliseconds milliseconds
 --@milliseconds(number)(optional default: 0): the number of milliseconds corresponding to the time before the callback is executed
