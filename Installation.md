@@ -1,9 +1,11 @@
 ## Installation Guide
 
 - Download the launcher from discord (you must be member for accessing the private channel)
-- Open the launcher.lua with Notepad++
-- Configure your SDK
+- Open the launcher.lua with your favourite IDE (Intellij + EmmyLua recommended)
+- You should see something like this
+![image](https://github.com/andrew-ars-dofus/ars/assets/136450948/99148e83-9790-4a1b-8124-adffc839c217)
 
+- Configure your SDK 
 ```lua
 --[[header]]--
 
