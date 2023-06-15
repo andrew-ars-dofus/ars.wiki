@@ -39,7 +39,8 @@ function SDK_Main(sdk)
     sdk:start(SDK_Config)
 end
 ```
-- Run the controller script by clicking the green arrow
+- Open a new controller account on Ankabot and load the SDK_Loader.lua
+- Run the script by clicking the green arrow
 - Run the scripts on each loaded bots (the controller can't start the scripts automatically because it's bugued on Ankabot-Retro)
 - /!\ Never stop the controller or the bots will stop working
 Enjoy!
